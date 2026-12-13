@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111114">
+<title>ARCHON MIND</title>
+<style>
+:root{--bg:#111114;--panel:#19191f;--panel2:#202027;--line:#2c2c35;--text:#f4f2f8;--muted:#9996a5;--accent:#9b7cff;--accent-soft:#9b7cff22;--user:#292431;--radius:18px}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}
+.app{height:100dvh;display:flex;overflow:hidden}
+.sidebar{width:270px;flex-shrink:0;background:#151519;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 7px 14px;font-weight:750;letter-spacing:.16em;font-size:15px}.brand-mark{width:30px;height:30px;border-radius:10px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);display:grid;place-items:center;color:var(--accent);font-weight:900}
+.newchat,.navbtn,.modebtn,.smallbtn,.sendbtn,.iconbtn,.settingbtn{border:0}
+.newchat{width:100%;padding:11px 13px;border-radius:13px;background:var(--accent);color:#fff;font-weight:650;text-align:left}
+.section-label{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;padding:8px 9px 2px}
+.navbtn{width:100%;text-align:left;background:transparent;padding:10px 11px;border-radius:11px;color:#c8c5d0;display:flex;gap:10px;align-items:center}.navbtn.active,.navbtn:hover{background:var(--panel2);color:var(--text)}
+.history{overflow:auto;flex:1}.history-item{width:100%;display:block;text-align:left;border:0;background:transparent;color:var(--muted);padding:9px 11px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history-item.active,.history-item:hover{background:var(--panel2);color:var(--text)}
+.profile{border-top:1px solid var(--line);padding:14px 7px 2px;display:flex;align-items:center;gap:10px}.avatar{width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800}.profile small{display:block;color:var(--muted);font-size:12px}
+.main{min-width:0;flex:1;display:flex;flex-direction:column;position:relative}
+.topbar{height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;gap:12px}
+.top-left{display:flex;align-items:center;gap:10px}.top-title{font-weight:650}.mode-switch{display:flex;background:var(--panel);border:1px solid var(--line);padding:4px;border-radius:12px;gap:3px}
+.modebtn{background:transparent;color:var(--muted);padding:7px 11px;border-radius:9px;font-size:13px}.modebtn.active{background:var(--accent-soft);color:var(--text)}
+.iconbtn{background:transparent;color:var(--muted);font-size:19px;padding:7px;border-radius:10px}.iconbtn:hover{background:var(--panel2);color:var(--text)}
+.content{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:28px 18px 20px}
+.welcome{width:min(760px,100%);margin:auto 0;text-align:center;padding:35px 0 20px}.orb{width:54px;height:54px;border-radius:19px;margin:0 auto 18px;background:radial-gradient(circle at 35% 30%,#d5c8ff,var(--accent) 48%,#5034a4);box-shadow:0 0 50px color-mix(in srgb,var(--accent) 28%,transparent)}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.2;margin:0 0 10px;letter-spacing:-.04em}.sub{color:var(--muted);margin:0 auto 26px;max-width:460px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:left;max-width:600px;margin:0 auto}.suggest{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;color:var(--text);text-align:left}.suggest b{display:block;margin-bottom:4px;font-size:14px}.suggest span{color:var(--muted);font-size:12px}
+.messages{width:min(780px,100%);display:flex;flex-direction:column;gap:20px;padding:18px 0 30px}.msg{display:flex;gap:11px;align-items:flex-start}.msg.user{justify-content:flex-end}.bubble{max-width:min(680px,88%);padding:12px 15px;border-radius:17px;background:var(--panel);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}.user .bubble{background:var(--user);border-color:color-mix(in srgb,var(--accent) 25%,var(--line))}.msg .avatar{width:29px;height:29px;flex-shrink:0;font-size:12px}.msg.user .avatar{display:none}.typing{color:var(--muted);font-size:13px;padding:8px}
+.composer-wrap{padding:12px 18px max(16px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:linear-gradient(transparent,var(--bg) 20%)}
+.composer{width:min(780px,100%);margin:auto;border:1px solid #393641;background:var(--panel);border-radius:20px;padding:11px 12px 9px;box-shadow:0 10px 35px #0002}
+textarea{width:100%;resize:none;min-height:48px;max-height:180px;background:transparent;border:0;outline:0;color:var(--text);padding:5px 5px 8px}.composer-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}.tools{display:flex;gap:5px;align-items:center}.smallbtn{background:transparent;color:var(--muted);padding:7px 9px;border-radius:9px;font-size:13px}.smallbtn:hover{background:var(--panel2);color:var(--text)}.sendbtn{background:var(--accent);color:white;border-radius:12px;width:38px;height:38px;font-size:18px;font-weight:700}.hint{text-align:center;color:var(--muted);font-size:11px;margin:8px 0 0}
+.overlay{position:fixed;inset:0;background:#0009;display:none;z-index:10}.overlay.show{display:block}.drawer{position:absolute;right:0;top:0;height:100%;width:min(430px,92vw);background:var(--panel);border-left:1px solid var(--line);padding:20px;overflow:auto}.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.drawer h2{font-size:21px;margin:0}.close{background:transparent;border:0;color:var(--muted);font-size:24px}.setting-group{border-top:1px solid var(--line);padding:17px 0}.setting-group h3{font-size:14px;margin:0 0 12px}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;color:#d8d5df;font-size:14px}.setting-row small{display:block;color:var(--muted);font-size:12px}.setting-row input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}.setting-row select,.setting-row input[type=text]{background:var(--bg);border:1px solid var(--line);border-radius:9px;color:var(--text);padding:8px;max-width:150px}.swatches{display:flex;flex-wrap:wrap;gap:10px}.swatch{width:27px;height:27px;border-radius:50%;border:2px solid transparent}.swatch.selected{outline:2px solid var(--text);outline-offset:3px}.memory-card{background:var(--bg);border:1px solid var(--line);padding:12px;border-radius:12px;margin:9px 0;font-size:13px;color:#d5d2dc}.empty{color:var(--muted);text-align:center;padding:35px 10px}
+@media(max-width:700px){.sidebar{position:fixed;z-index:20;left:-290px;top:0;bottom:0;transition:left .2s;box-shadow:20px 0 60px #0006}.sidebar.open{left:0}.topbar{height:58px;padding:0 12px}.content{padding:18px 14px}.cards{grid-template-columns:1fr}.welcome{padding-top:15px}.modebtn{padding:7px 8px;font-size:12px}.top-title{font-size:14px}.composer-wrap{padding-left:12px;padding-right:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">A</div> ARCHON <span style="color:var(--muted);font-weight:450;letter-spacing:.04em">MIND</span></div>
+  <button class="newchat" id="newChat">＋ &nbsp; Новый чат</button>
+  <div>
+    <div class="section-label">Рабочее пространство</div>
+    <button class="navbtn active" data-view="chat">◈ &nbsp; Чат</button>
+    <button class="navbtn" data-view="memory">✧ &nbsp; Память</button>
+    <button class="navbtn" data-view="settings">⚙ &nbsp; Настройки</button>
+  </div>
+  <div class="history" id="history"><div class="section-label">Недавние чаты</div></div>
+  <div class="profile"><div class="avatar">A</div><div><b>Личный ARCHON</b><small>Персональный ИИ</small></div></div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div class="top-left"><button class="iconbtn" id="menuBtn" aria-label="Меню">☰</button><div class="top-title">Новый чат</div></div>
+    <div class="mode-switch"><button class="modebtn active" data-mode="chat">Общение</button><button class="modebtn" data-mode="code">Вайбкодер</button></div>
+    <button class="iconbtn" id="settingsBtn" aria-label="Настройки">⚙</button>
+  </header>
+  <section class="content" id="content">
+    <div class="welcome" id="welcome">
+      <div class="orb"></div><h1>Чем займёмся сегодня?</h1>
+      <p class="sub" id="welcomeSub">задай вопрос, обсуди идею или создай изображение.</p>
+      <div class="cards">
+        <button class="suggest" data-prompt="Помоги разобраться в сложной теме простыми словами."><b>✦ Разобраться в теме</b><span>Объяснения и анализ</span></button>
+        <button class="suggest" data-prompt="Помоги спланировать мой проект по шагам."><b>⌁ Спланировать проект</b><span>Идеи и конкретные шаги</span></button>
+        <button class="suggest" data-prompt="Помоги написать код для моей идеи. Сначала уточни требования."><b>⌘ Создать проект</b><span>Код, сайты и приложения</span></button>
+        <button class="suggest" data-prompt="Предложи идею изображения и помоги составить точный запрос для генерации."><b>▧ Работа с изображениями</b><span>Создание и идеи для фото</span></button>
+      </div>
+    </div>
+    <div class="messages" id="messages" hidden></div>
+  </section>
+  <div class="composer-wrap">
+    <div class="composer">
+      <textarea id="prompt" rows="1" placeholder="Напиши ARCHON..."></textarea>
+      <div class="composer-bottom">
+        <div class="tools"><button class="smallbtn" id="imageBtn">＋ Изображение</button><button class="smallbtn" id="attachBtn">Прикрепить</button><input id="fileInput" type="file" accept="image/*" hidden></div>
+        <button class="sendbtn" id="send" aria-label="Отправить">↑</button>
+      </div>
+    </div>
+    <div class="hint">ARCHON может ошибаться. Проверяй важную информацию.</div>
+  </div>
+</main>
+</div>
+<div class="overlay" id="overlay"><div class="drawer"><div class="drawer-head"><h2 id="drawerTitle">Настройки</h2><button class="close" id="closeDrawer">×</button></div><div id="drawerBody"></div></div></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const state={mode:'chat',chatId:null,chats:[],memories:[],theme:'dark',accent:'#9b7cff',fontSize:'15',personality:'Сбалансированный',responseLength:'Подробно',customInstructions:'',remember:true};
+const colors=['#9b7cff','#3b82f6','#14b8a6','#22c55e','#eab308','#f97316','#ef4444','#ec4899'];
+function load(){try{Object.assign(state,JSON.parse(localStorage.getItem('archon-state')||'{}'))}catch(e){}}
+function save(){localStorage.setItem('archon-state',JSON.stringify(state))}
+function applyTheme(){document.documentElement.style.setProperty('--accent',state.accent);document.documentElement.style.setProperty('--accent-soft',state.accent+'22');document.documentElement.style.setProperty('--text',state.theme==='light'?'#201e27':'#f4f2f8');document.documentElement.style.setProperty('--bg',state.theme==='light'?'#f6f5f8':'#111114');document.documentElement.style.setProperty('--panel',state.theme==='light'?'#ffffff':'#19191f');document.documentElement.style.setProperty('--panel2',state.theme==='light'?'#eeedf2':'#202027');document.documentElement.style.setProperty('--line',state.theme==='light'?'#e2e0e8':'#2c2c35');document.documentElement.style.setProperty('--muted',state.theme==='light'?'#777381':'#9996a5');document.documentElement.style.setProperty('font-size',state.fontSize+'px')}
+function activeChat(){return state.chats.find(c=>c.id===state.chatId)}
+function newChat(){const c={id:Date.now().toString(),title:'Новый чат',mode:state.mode,messages:[],updated:Date.now()};state.chats.unshift(c);state.chatId=c.id;save();render()}
+function render(){const c=activeChat(),m=$('#messages');m.innerHTML='';const has=c&&c.messages.length;$('#welcome').hidden=!!has; m.hidden=!has; if(has)c.messages.forEach(x=>addBubble(x.role,x.text,false));$('.top-title').textContent=has?(c.title||'Чат'):'Новый чат';renderHistory();$$('.modebtn').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.mode));$('#welcomeSub').textContent=state.mode==='code'?'создавай сайты, приложения и скрипты вместе с ARCHON.':'задай вопрос, обсуди идею или создай изображение.'}
+function renderHistory(){const h=$('#history');h.innerHTML='<div class="section-label">Недавние чаты</div>';state.chats.slice(0,30).forEach(c=>{const b=document.createElement('button');b.className='history-item'+(c.id===state.chatId?' active':'');b.textContent=c.title||'Новый чат';b.onclick=()=>{state.chatId=c.id;state.mode=c.mode||'chat';save();render();$('#sidebar').classList.remove('open')};h.append(b)})}
+function addBubble(role,text,append=true){const row=document.createElement('div');row.className='msg '+(role==='user'?'user':'assistant');if(role!=='user'){const av=document.createElement('div');av.className='avatar';av.textContent='A';row.append(av)}const b=document.createElement('div');b.className='bubble';b.textContent=text;row.append(b);if(append)$('#messages').append(row);return row}
+function openDrawer(which){$('#overlay').classList.add('show');const body=$('#drawerBody');$('#drawerTitle').textContent=which==='memory'?'Память':'Настройки';if(which==='memory'){body.innerHTML=`<div class="setting-group"><h3>Память ARCHON</h3><div class="setting-row"><div>Использовать память<small>Сохранять полезные факты между чатами</small></div><input id="rememberToggle" type="checkbox" ${state.remember?'checked':''}></div><p style="color:var(--muted);font-size:12px">Память пока хранится на этом устройстве. Автоматическое извлечение фактов из диалогов подключим вместе с серверной частью.</p><button class="smallbtn" id="addMemory">＋ Добавить воспоминание</button><div id="memoryList"></div></div>`;renderMemories();$('#rememberToggle').onchange=e=>{state.remember=e.target.checked;save()};$('#addMemory').onclick=()=>{const v=prompt('Что ARCHON должен помнить?');if(v?.trim()){state.memories.push(v.trim());save();renderMemories()}}}else{body.innerHTML=`<div class="setting-group"><h3>Персонализация</h3><div class="setting-row"><div>Тема</div><select id="theme"><option value="dark">Тёмная</option><option value="light">Светлая</option></select></div><div class="setting-row"><div>Размер текста</div><select id="font"><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option></select></div><div class="setting-row"><div>Основной цвет</div></div><div class="swatches">${colors.map(c=>`<button class="swatch ${c===state.accent?'selected':''}" data-color="${c}" style="background:${c}"></button>`).join('')}</div></div><div class="setting-group"><h3>Поведение ARCHON</h3><div class="setting-row"><div>Стиль ответов</div><select id="personality"><option>Сбалансированный</option><option>Дружелюбный</option><option>Деловой</option><option>Краткий</option><option>Подробный</option></select></div><div class="setting-row"><div>Длина ответов</div><select id="length"><option>Кратко</option><option>Подробно</option><option>Максимально подробно</option></select></div><label style="font-size:13px;color:var(--muted)">Пользовательские инструкции</label><textarea id="instructions" style="margin-top:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:90px" placeholder="Как ARCHON должен отвечать?"></textarea></div><div class="setting-group"><h3>Данные</h3><button class="smallbtn" id="export">Экспортировать историю</button><button class="smallbtn" id="clearHistory">Удалить все чаты</button></div><div class="setting-group"><h3>Подключение ИИ</h3><p style="color:var(--muted);font-size:12px">API подключается через защищённый сервер. Секретный ключ не хранится в этом HTML-файле.</p><div class="setting-row"><div>Статус API<small id="apiStatus">Сервер ещё не подключён</small></div></div></div>`;$('#theme').value=state.theme;$('#font').value=state.fontSize;$('#personality').value=state.personality;$('#length').value=state.responseLength;$('#instructions').value=state.customInstructions;$('#theme').onchange=e=>{state.theme=e.target.value;applyTheme();save()};$('#font').onchange=e=>{state.fontSize=e.target.value;applyTheme();save()};$('#personality').onchange=e=>{state.personality=e.target.value;save()};$('#length').onchange=e=>{state.responseLength=e.target.value;save()};$('#instructions').oninput=e=>{state.customInstructions=e.target.value;save()};$$('.swatch').forEach(b=>b.onclick=()=>{state.accent=b.dataset.color;applyTheme();save();$$('.swatch').forEach(x=>x.classList.toggle('selected',x===b))});$('#export').onclick=()=>{const blob=new Blob([JSON.stringify({chats:state.chats,memories:state.memories},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='archon-data.json';a.click();URL.revokeObjectURL(a.href)};$('#clearHistory').onclick=()=>{if(confirm('Удалить все чаты?')){state.chats=[];state.chatId=null;save();render()}}}}
+function renderMemories(){const el=$('#memoryList');if(!el)return;el.innerHTML=state.memories.length?state.memories.map((m,i)=>`<div class="memory-card">${escapeHtml(m)} <button data-del="${i}" style="float:right;background:none;border:0;color:var(--muted)">×</button></div>`).join(''):'<div class="empty">Пока нет сохранённых воспоминаний.</div>';$$('[data-del]').forEach(b=>b.onclick=()=>{state.memories.splice(+b.dataset.del,1);save();renderMemories()})}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function sendMessage(extra=''){const input=$('#prompt'),text=(extra||input.value).trim();if(!text)return;if(!activeChat())newChat();const c=activeChat();c.mode=state.mode;c.messages.push({role:'user',text});if(c.title==='Новый чат')c.title=text.slice(0,34);c.updated=Date.now();input.value='';render();const typing=document.createElement('div');typing.className='typing';typing.textContent='ARCHON думает…';$('#messages').append(typing);$('#content').scrollTop=$('#content').scrollHeight;
+try{const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,mode:state.mode,history:c.messages.slice(-20),memories:state.remember?state.memories:[],instructions:state.customInstructions,personality:state.personality,responseLength:state.responseLength})});if(!response.ok)throw new Error('Сервер ИИ пока не подключён.');const data=await response.json();const answer=data.text||data.reply||data.message||'Сервер вернул пустой ответ.';c.messages.push({role:'assistant',text:answer});}catch(e){c.messages.push({role:'assistant',text:'Интерфейс ARCHON работает, но сервер Gemini ещё не подключён. Следующий этап — добавить защищённый серверный обработчик /api/chat и подключить API-ключ через секреты. Ключ в этот файл вставлять не нужно.'})}save();render();$('#content').scrollTop=$('#content').scrollHeight}
+load();applyTheme();if(!state.chatId&&state.chats.length)state.chatId=state.chats[0].id;render();
+$('#newChat').onclick=()=>newChat();$('#send').onclick=()=>sendMessage();$('#prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage()}});$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');$('#settingsBtn').onclick=()=>openDrawer('settings');$('#closeDrawer').onclick=()=>$('#overlay').classList.remove('show');$('#overlay').addEventListener('click',e=>{if(e.target===$('#overlay'))$('#overlay').classList.remove('show')});$$('[data-mode]').forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;save();render()});$$('[data-view]').forEach(b=>b.onclick=()=>{if(b.dataset.view==='settings'||b.dataset.view==='memory')openDrawer(b.dataset.view);else{$('#overlay').classList.remove('show');render()}$$('[data-view]').forEach(x=>x.classList.toggle('active',x===b))});$$('.suggest').forEach(b=>b.onclick=()=>{if(b.dataset.prompt)$('#prompt').value=b.dataset.prompt;$('#prompt').focus()});$('#imageBtn').onclick=()=>{$('#prompt').value=($('#prompt').value?$('#prompt').value+'\n':'')+'Создай изображение: ';$('#prompt').focus()};$('#attachBtn').onclick=()=>$('#fileInput').click();$('#fileInput').onchange=e=>{if(e.target.files[0])$('#prompt').value+='[Прикреплён файл: '+e.target.files[0].name+'] '};
+</script>
+</body>
+</html>
